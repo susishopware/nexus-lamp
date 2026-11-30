@@ -26,6 +26,8 @@ has no 5 GHz radio.
 What you should see: red, green, blue at power-on, then slow blue breathing while
 it waits to be set up, then green once your password works, then white. From
 there it is a lamp — and if you never connect it at all, it is still a lamp.
+Later power-ons light the X from the crossing outwards, one ring per step
+(running, WiFi, broker), so a lamp that hangs shows where.
 
 ## Updates
 
