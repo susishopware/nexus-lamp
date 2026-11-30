@@ -277,13 +277,24 @@ ended. Any other event arriving during the show ends it and takes over.
 
 No app required for any of this.
 
-**Every power-on:** red, green, blue, about 400 ms each. Confirms the data line
-works and that `channel_colors` is right — red has to come first. Then it restores
-whatever state its owner left it in (`restore_mode: RESTORE_DEFAULT_ON`), because
-a lamp with no switch has to light up when you plug it in.
+**Every power-on of a lamp that is set up** shows how far it has got, from the
+crossing outwards: the crossing fades in as soon as the firmware runs, the middle
+ring once WiFi is up, the corners once the broker answers. The next ring breathes
+while the lamp waits for it, so a lamp that hangs shows where. It runs in the
+colour the lamp is about to have and takes about ten seconds; then the lamp
+restores whatever state its owner left it in (`restore_mode: RESTORE_DEFAULT_ON`),
+because a lamp with no switch has to light up when you plug it in. Without a
+broker it hands over after `boot_broker_timeout` (60 s) anyway.
 
-**A lamp that has never been on a network** breathes slowly in shopware blue
-after the greeting: alive, waiting to be set up. It gives up after three minutes
+| Stuck at | Look at |
+|---|---|
+| crossing only | WiFi: wrong password, out of range, 5 GHz only |
+| crossing and middle ring | Internet or broker: `mqtt.simonwewers.de`, the tunnel, Mosquitto |
+
+**A lamp that has never been on a network** greets with red, green, blue
+instead, about 400 ms each. Confirms the data line works and that
+`channel_colors` is right: red has to come first. Then it breathes slowly in
+shopware blue: alive, waiting to be set up. It gives up after three minutes
 and turns white, because someone who never wants to connect it should still own a
 lamp and not a pulsing ornament.
 
